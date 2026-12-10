@@ -269,7 +269,7 @@ footer .colophon{flex-basis:100%;border-top:1px dotted var(--muted);padding-top:
 .manifesto blockquote cite{display:block;margin-top:1.1rem;font-family:var(--mono);font-style:normal;font-size:.78rem;line-height:1.5;color:var(--muted);letter-spacing:.01em}
 .facce{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6rem;align-items:start}
 .facce figure{margin:0;display:flex;flex-direction:column;gap:.8rem}
-.facce img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;filter:grayscale(1) sepia(.25) contrast(1.05);display:block;background:var(--card)}
+.facce img{width:100%;aspect-ratio:3/2;object-fit:cover;object-position:50% 12%;filter:grayscale(1) sepia(.25) contrast(1.05);display:block;background:var(--card)}
 .facce figcaption{font-size:.95rem;color:var(--muted);line-height:1.5}
 .facce figcaption strong{color:var(--fg);font-weight:600}
 .facce figcaption a{display:block;margin-top:.4rem;color:var(--accent);font-family:var(--display);font-size:1.05rem;letter-spacing:.02em;text-decoration:none}
@@ -280,7 +280,29 @@ footer .colophon{flex-basis:100%;border-top:1px dotted var(--muted);padding-top:
 .facce .ph span{font-family:var(--display);font-size:1.5rem;color:var(--fg)}
 .facce .ph small{font-family:var(--mono);font-size:.72rem;color:var(--muted);line-height:1.5}
 .stories .hook{display:block;font-family:var(--body);font-weight:400;font-size:.98rem;line-height:1.45;color:var(--fg);opacity:.85;margin-top:.45rem;max-width:62ch}
-@media (max-width:860px){.facce{grid-template-columns:minmax(0,1fr)}.facce img,.facce .ph{aspect-ratio:3/2}}
+@media (max-width:860px){.facce{grid-template-columns:minmax(0,1fr)}}
+
+/* Prova: hero a due colonne con foto di sfondo */
+.hero.split{position:relative;overflow:hidden;background:#050505;color:var(--inst-fg);isolation:isolate}
+.hero-bg{position:absolute;top:0;bottom:0;right:0;width:78%;z-index:-1;background:url("foto/thorpe-hero.jpg") 30% 22%/cover no-repeat;filter:grayscale(1) sepia(.2);opacity:.42}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#050505 0%,rgba(5,5,5,.75) 22%,rgba(5,5,5,0) 55%),linear-gradient(0deg,#050505 0%,rgba(5,5,5,0) 28%),linear-gradient(180deg,#050505 0%,rgba(5,5,5,0) 14%)}
+.hero.split .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3rem;align-items:center;min-height:min(82vh,760px);padding-block:4rem 5rem}
+.hero-id{display:grid;gap:1.4rem;justify-items:start}
+.hero-id .cover-title{max-width:12ch}
+.hero-id .cta{margin-top:.6rem}
+.hero-story{max-width:46ch;justify-self:end;font-size:1.08rem;line-height:1.6;text-shadow:0 1px 12px rgba(0,0,0,.9)}
+.hero-story p{margin:0 0 1rem}
+.hero-story .label{color:#C8A66A}
+.hero-coda{font-style:italic;color:#C8A66A}
+.hero-story .more{color:var(--inst-fg)}
+.hero-credit{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:.8rem;margin:0;font-family:var(--mono);font-size:.64rem;color:var(--inst-muted);opacity:.75}
+@media (max-width:860px){
+  .hero.split .wrap{grid-template-columns:minmax(0,1fr);min-height:0;padding-block:2.5rem 4rem;gap:2.2rem}
+  .hero-bg{width:100%;background-position:28% 20%;opacity:.32}
+  .hero-bg::after{background:linear-gradient(180deg,#050505 0%,rgba(5,5,5,.2) 25%,rgba(5,5,5,.55) 60%,#050505 100%)}
+  .hero-story{justify-self:start}
+  .hero-credit{left:max(16px,env(safe-area-inset-left,0px))}
+}
 @media (max-width:560px){.stories .s{display:none}.stories li{grid-template-columns:3.6rem minmax(0,1fr)}}
 </style>
 
@@ -302,21 +324,30 @@ footer .colophon{flex-basis:100%;border-top:1px dotted var(--muted);padding-top:
 </div></header>
 
 <main id="view-home">
-<div class="hero cover" id="inizio"><div class="wrap">
-  <div class="cover-frame">
-    <p class="cover-kicker">Storie di sport, di sconfitte, di persone.</p>
-    <h1 class="cover-title">The Beautiful Losers</h1>
-    <p class="cover-sub">Le storie che il tabellino<br>ha dimenticato.</p>
-    <span class="cover-rule" aria-hidden="true"></span>
-    <p class="lede">Olimpiadi di Sydney, 2000. Eric Moussambani, nuotatore della Guinea Equatoriale che ha imparato a nuotare otto mesi prima, resta da solo in vasca per una batteria dei 100 metri stile libero. Ci mette un minuto e cinquantadue secondi. Il pubblico comincia ridendo e finisce urlando il suo nome.</p>
-    <p class="lede" style="margin-top:1rem">Raccontiamo storie così: atleti che hanno perso, sbagliato o scelto. Con precisione, e un po' di ironia.</p>
-    <div class="cta">
-      <a class="btn primary" href="#iscriviti">Ricevi le storie</a>
-      <a class="btn" href="#manifesto">Perché esistiamo</a>
+<div class="hero split" id="inizio">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-id">
+      <p class="cover-kicker">Storie di sport, di sconfitte, di persone.</p>
+      <h1 class="cover-title">The Beautiful Losers</h1>
+      <p class="cover-sub">Le storie che il tabellino<br>ha dimenticato.</p>
+      <div class="cta">
+        <a class="btn primary" href="#iscriviti">Ricevi le storie</a>
+        <a class="btn" href="#manifesto">Perché esistiamo</a>
+      </div>
     </div>
-    <!-- Tabellino Dorando Pietri: tolto temporaneamente il 28/11, da rimettere -->
+    <div class="hero-story">
+      <p class="label">N° 05 · Atletica · Stoccolma 1912</p>
+      <p>Olimpiadi di Stoccolma, 1912. Jim Thorpe, atleta nativo americano della nazione Sac and Fox, vince il pentathlon e il decathlon. Il re di Svezia gli dice che è il più grande atleta del mondo.</p>
+      <p>Pochi mesi dopo un giornale scopre che, da ragazzo, aveva giocato a baseball per due dollari a partita. Gli tolgono titoli e medaglie. Il suo nome sparisce dal tabellino.</p>
+      <p>Lo rimetteranno al suo posto nel 2022, sessantanove anni dopo la sua morte.</p>
+      <p class="hero-coda">Raccontiamo storie così: atleti che hanno perso, sbagliato o scelto. Con precisione, e un po' di ironia.</p>
+      <a class="more" href="https://thebeautifullosers1.substack.com/p/il-piu-grande-atleta-che-non-e-mai" target="_blank" rel="noopener">Leggi «Il più grande atleta che non è mai esistito» →</a>
+    </div>
   </div>
-</div></div>
+  <p class="hero-credit">Foto: Jim Thorpe alle Olimpiadi di Stoccolma, 1912 · pubblico dominio, Wikimedia Commons</p>
+  <!-- Tabellino Dorando Pietri: tolto temporaneamente il 28/11, da rimettere -->
+</div>
 
 <section id="manifesto-intro"><div class="wrap manifesto">
   <blockquote>«Il mio paese non mi ha mandato a ottomila chilometri di distanza per iniziare una gara. Mi ha mandato per finirla.»<cite>John Stephen Akhwari, maratoneta tanzaniano, arrivato ultimo e zoppicando, più di un'ora dopo il vincitore, alle Olimpiadi di Città del Messico del 1968</cite></blockquote>
@@ -337,15 +368,16 @@ footer .colophon{flex-basis:100%;border-top:1px dotted var(--muted);padding-top:
   <div class="facce">
     <figure>
       <img src="foto/owens-long.jpg" alt="Luz Long e Jesse Owens camminano a braccetto nello stadio olimpico di Berlino, in tuta, dopo la gara di salto in lungo." loading="lazy">
-      <figcaption><strong>Berlino, Olimpiadi del 1936.</strong> Il saltatore in lungo tedesco Luz Long cammina a braccetto nello stadio con Jesse Owens, l'americano che lo ha appena battuto. Long morirà in guerra nel 1943. <a href="https://thebeautifullosers1.substack.com" target="_blank" rel="noopener">Il fazzoletto, N° 18</a><span class="credit">Foto: autore ignoto, 1936 · pubblico dominio (CC0), Wikimedia Commons</span></figcaption>
+      <figcaption><strong>Berlino, Olimpiadi del 1936.</strong> Il saltatore in lungo tedesco Luz Long cammina a braccetto nello stadio con Jesse Owens, l'americano che lo ha appena battuto. Long morirà in guerra nel 1943. <a href="https://thebeautifullosers1.substack.com/p/il-fazzoletto" target="_blank" rel="noopener">Il fazzoletto, N° 18</a><span class="credit">Foto: autore ignoto, 1936 · pubblico dominio (CC0), Wikimedia Commons</span></figcaption>
     </figure>
-    <figure>
-      <img src="foto/thorpe.jpg" alt="Jim Thorpe in tenuta da atletica alle Olimpiadi di Stoccolma del 1912." loading="lazy">
-      <figcaption><strong>Stoccolma, Olimpiadi del 1912.</strong> Jim Thorpe, atleta nativo americano, vince pentathlon e decathlon. Pochi mesi dopo gli tolgono le medaglie perché aveva giocato a baseball per pochi dollari. Le riavranno i suoi figli, nel 1983. <a href="https://thebeautifullosers1.substack.com" target="_blank" rel="noopener">Il più grande atleta che non è mai esistito, N° 05</a><span class="credit">Foto: Agence Rol, 1912 · pubblico dominio, Wikimedia Commons</span></figcaption>
-    </figure>
+    
     <figure class="getty">
       <div class="gie-wrap"><a id='6BKwD6jTSvNGxbB7Ev0Ihg' class='gie-single' href='https://www.gettyimages.com/detail/1049700' target='_blank' style='color:#a7a7a7;text-decoration:none;font-weight:normal !important;border:none;display:inline-block;'>Embed from Getty Images</a><script>window.gie=window.gie||function(c){(gie.q=gie.q||[]).push(c)};gie(function(){gie.widgets.load({id:'6BKwD6jTSvNGxbB7Ev0Ihg',sig:'ovmKKB375N7BAWU-HqHFmoI2-t6hYEFIyy8TUc9suko=',w:'594px',h:'395px',items:'1049700',caption: true ,tld:'com',is360: false })});</script><script src='//embed-cdn.gettyimages.com/widgets.js' charset='utf-8' async></script></div>
       <figcaption><strong>Sydney, Olimpiadi del 2000.</strong> Eric Moussambani, nuotatore della Guinea Equatoriale, appena arrivato in fondo ai suoi 100 stile libero, nuotati da solo dopo la squalifica degli altri due concorrenti della batteria. <a href="https://thebeautifullosers1.substack.com/p/luomo-che-non-sapeva-nuotare" target="_blank" rel="noopener">L'uomo che non sapeva nuotare, N° 01</a><span class="credit">Foto: Billy Stickland / Allsport · Getty Images, incorporamento ufficiale per uso non commerciale</span></figcaption>
+    </figure>
+    <figure>
+      <img src="foto/ashe.jpg" alt="Arthur Ashe colpisce un rovescio al torneo indoor di Rotterdam del 1975." loading="lazy">
+      <figcaption><strong>Rotterdam, 1975.</strong> Arthur Ashe, tennista americano, al torneo indoor della città, l'anno in cui vincerà Wimbledon. Diciassette anni dopo, nell'aprile del 1992, convocherà la stampa per dire di avere l'AIDS, prima che lo scriva un giornale. <a href="#storie">Il diritto di tacere, N° 22</a><span class="credit">Foto: Rob Bogaerts / Anefo, 1975 · CC0, Nationaal Archief via Wikimedia Commons</span></figcaption>
     </figure>
   </div>
 </div></section>
