@@ -289,7 +289,8 @@ footer .colophon{flex-basis:100%;border-top:1px dotted var(--muted);padding-top:
 .hero-bgs{position:absolute;top:0;bottom:0;right:0;width:78%;z-index:-1}
 .hero-bg{position:absolute;inset:0;background-size:cover;background-repeat:no-repeat;filter:grayscale(1) sepia(.2);opacity:0;transition:opacity 1.4s ease}
 .hero-bg.is-on{opacity:.42}
-.hero-bgs::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#050505 0%,rgba(5,5,5,.75) 22%,rgba(5,5,5,0) 55%),linear-gradient(0deg,#050505 0%,rgba(5,5,5,0) 28%),linear-gradient(180deg,#050505 0%,rgba(5,5,5,0) 14%)}
+.hero-bg.busy.is-on{opacity:.3}
+.hero-bgs::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(5,5,5,.5) 0%,rgba(5,5,5,0) 48%),linear-gradient(90deg,#050505 0%,rgba(5,5,5,.75) 22%,rgba(5,5,5,0) 55%),linear-gradient(0deg,#050505 0%,rgba(5,5,5,0) 28%),linear-gradient(180deg,#050505 0%,rgba(5,5,5,0) 14%)}
 .slides{display:grid}
 .slide{grid-area:1/1;visibility:hidden;opacity:0;transform:translateY(6px);transition:opacity .9s ease,transform .9s ease,visibility 0s linear .9s}
 .slide.is-on{visibility:visible;opacity:1;transform:none;transition:opacity .9s ease .25s,transform .9s ease .25s,visibility 0s}
@@ -343,7 +344,7 @@ footer .colophon{flex-basis:100%;border-top:1px dotted var(--muted);padding-top:
   <div class="hero-bgs" aria-hidden="true">
     <div class="hero-bg is-on" style="background-image:url('foto/thorpe-hero.jpg');background-position:30% 22%"></div>
     <div class="hero-bg" style="background-image:url('foto/bol-hero.jpg');background-position:40% 15%"></div>
-    <div class="hero-bg" style="background-image:url('foto/fignon-hero.jpg');background-position:35% 30%"></div>
+    <div class="hero-bg busy" style="background-image:url('foto/fignon-hero.jpg');background-position:35% 30%"></div>
   </div>
   <div class="wrap">
     <div class="hero-id">
