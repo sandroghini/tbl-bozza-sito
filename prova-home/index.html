@@ -1,0 +1,682 @@
+<title>TBL prova home</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: un archivio riparato col Kintsugi. Carta con grana, schede e referti asimmetrici; la cicatrice d'oro (bronzo fuori, luce dentro) è l'unico gesto forte e ricorre come frattura nei divisori, negli angoli e nelle giunture. Chartreuse solo per le azioni che guardano avanti, su fondo antracite. */
+:root{
+  /* Palette di brand (position paper, set. 2026) */
+  --ivory:#F3F1EE; --sand:#C4BBAC; --warm:#5F5C5A; --anthracite:#11100F; --gold:#CDA434; --chartreuse:#7FFF00;
+  --scar-out:#8F6E22; --scar-in:#F1DC97;
+  /* Ruoli: quelli della v14 in scuro; cambia solo lo sfondo, il bruno della copertina «La Memoria» */
+  --bg:#1A1510; --card:#1F1D1B; --card-2:#272421; --fg:#EDE9E3; --muted:#A8A196; --line:#38332E;
+  --accent:var(--gold); --seam:#B8922C;
+  --inst-bg:#0A0908; --inst-fg:#F3F1EE; --inst-muted:#A8A196; --inst-line:#4A4540;
+  --slip:#E9E4DC; --slip-fg:#11100F; --slip-muted:#5F5C5A;
+  --grain-op:.22; --grain-blend:screen; color-scheme:dark;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --crack:url("data:image/png;base64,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");
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1A1510; --card:#1F1D1B; --card-2:#272421; --fg:#EDE9E3; --muted:#A8A196; --line:#38332E;
+  --accent:var(--gold); --seam:#B8922C;
+  --inst-bg:#0A0908; --inst-fg:#F3F1EE; --inst-muted:#A8A196; --inst-line:#4A4540;
+  --slip:#E9E4DC; --slip-fg:#11100F; --slip-muted:#5F5C5A;
+  --grain-op:.22; --grain-blend:screen; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1A1510; --card:#1F1D1B; --card-2:#272421; --fg:#EDE9E3; --muted:#A8A196; --line:#38332E;
+  --accent:var(--gold); --seam:#B8922C;
+  --inst-bg:#0A0908; --inst-fg:#F3F1EE; --inst-muted:#A8A196; --inst-line:#4A4540;
+  --slip:#E9E4DC; --slip-fg:#11100F; --slip-muted:#5F5C5A;
+  --grain-op:.22; --grain-blend:screen; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{overflow-x:hidden}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:1.0625rem;line-height:1.6;overflow-x:hidden}
+/* Grana della carta su tutto */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:var(--grain-op);mix-blend-mode:var(--grain-blend);
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .34 0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+body{background-image:linear-gradient(112deg,transparent 0 16%,rgba(255,232,196,.045) 28%,transparent 40%,transparent 54%,rgba(255,232,196,.055) 66%,transparent 80%),radial-gradient(ellipse 70% 50% at 50% 18%,rgba(255,228,186,.05),transparent 70%);background-attachment:fixed}
+::selection{background:var(--chartreuse);color:var(--anthracite)}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.005em;line-height:1;text-wrap:balance;margin:0}
+.label{font-family:var(--mono);font-size:.76rem;letter-spacing:.02em;color:var(--muted)}
+
+/* Header: tutt'uno con la hero */
+header.site{background:transparent;color:var(--inst-fg)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:.75rem 1.5rem;padding-block:1.1rem;flex-wrap:wrap}
+.brand-row{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none}
+.brand span{font-family:var(--display);font-weight:600;letter-spacing:.16em;font-size:.95rem}
+.draft-tag{font-family:var(--mono);font-size:.68rem;color:var(--inst-muted);border:1px dashed var(--inst-line);padding:.15rem .5rem;white-space:nowrap}
+nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.25rem 1.4rem}
+nav a{font-family:var(--display);font-weight:500;letter-spacing:.03em;font-size:1.08rem;text-decoration:none;color:var(--inst-muted)}
+nav a:hover,nav a[aria-current]{color:var(--inst-fg)}
+nav a[aria-current]{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:.35em}
+
+/* Hero */
+.hero{background:var(--inst-bg);color:var(--inst-fg);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:3rem;align-items:center;padding-block:3rem 5.5rem}
+.hero h1{font-size:clamp(3rem,8.4vw,6.6rem);font-weight:700;line-height:.92}
+.hero h1 em{display:block;font-family:var(--body);font-style:italic;font-weight:400;color:var(--gold);font-size:.78em;line-height:1.05;letter-spacing:-.01em;margin-top:.12em}
+.hero p.lede{font-size:1.18rem;color:var(--inst-muted);max-width:36ch;margin:1.5rem 0 2rem}
+.motto{font-family:var(--body);font-style:italic;color:var(--gold);font-size:1.15rem;margin:0 0 1rem}
+.cta{display:flex;flex-wrap:wrap;gap:.75rem}
+.btn{display:inline-block;font-family:var(--display);font-weight:600;letter-spacing:.04em;font-size:1.1rem;text-decoration:none;padding:.7rem 1.3rem;border:1px solid currentColor}
+.btn.primary{background:var(--gold);color:var(--anthracite);border-color:var(--gold)}
+.btn:not(.primary):hover{border-color:var(--gold);color:var(--gold)}
+.hero-art{position:relative;justify-self:end;width:100%;max-width:400px}
+/* Logo: la sigla in oro piatto della copertina, solo nell'intestazione */
+.brand-logo{display:block;width:50px;height:37px;flex:none}
+
+/* Hero come la copertina «La Memoria»: cornice tratteggiata, titolo in maiuscolo spaziato oro, sottotitolo corsivo avorio */
+.hero.cover{background:transparent}
+.hero.cover .wrap{display:block;padding-block:1.5rem 4rem}
+.cover-frame{border:1px dotted rgba(200,166,106,.3);padding:clamp(3rem,9vw,6.5rem) clamp(1rem,4vw,3rem) clamp(3rem,7vw,5rem);text-align:center;display:grid;justify-items:center;gap:1.4rem}
+.cover-kicker{margin:0;font-family:var(--body);font-size:.82rem;letter-spacing:.38em;text-transform:uppercase;color:#C8A66A}
+.cover-title{font-family:var(--body);font-weight:600;text-transform:uppercase;letter-spacing:.1em;font-size:clamp(2.3rem,6.4vw,4.8rem);line-height:1.08;color:#C8A66A;max-width:14ch}
+.cover-sub{margin:0;font-family:var(--body);font-style:italic;font-size:clamp(1.2rem,2.3vw,1.55rem);line-height:1.3;color:var(--fg)}
+.cover-rule{display:block;width:72px;height:1px;background:#C8A66A;opacity:.7;margin-block:.6rem}
+.hero.cover .lede{max-width:44ch;margin:0;color:var(--muted)}
+.hero.cover .cta{justify-content:center}
+/* Il tabellino diventa un referto appuntato sotto il monogramma */
+.slip{position:absolute;left:-2.5rem;bottom:-3rem;width:15.5rem;max-width:80%;background:var(--slip);color:var(--slip-fg);padding:1rem 1.1rem 1.1rem;transform:rotate(-2.5deg);box-shadow:0 12px 30px rgba(0,0,0,.35);font-family:var(--mono);font-size:.74rem;line-height:1.45;display:grid;gap:.15rem}
+.slip::before{content:"";position:absolute;top:-9px;left:50%;width:56px;height:18px;margin-left:-28px;background:var(--sand);opacity:.75;transform:rotate(3deg)}
+.slip-meta{display:flex;justify-content:space-between;gap:.5rem;color:var(--slip-muted);border-bottom:1px dotted var(--slip-muted);padding-bottom:.35rem;margin-bottom:.3rem}
+.slip-name b{font-family:var(--display);font-weight:700;font-size:1.6rem;line-height:1}
+.slip-res{color:var(--slip-muted)}
+.slip .dq{justify-self:end;font-family:var(--display);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:1rem;color:#8F2A1C;border:2px solid #8F2A1C;padding:.05rem .45rem;transform:rotate(-7deg);margin:.2rem .2rem .1rem 0;opacity:.88}
+.slip-coda{font-family:var(--body);font-style:italic;font-size:.98rem}
+
+/* Sezioni e divisori: filo sottile con una frattura d'oro che scende in un punto asimmetrico */
+section{padding-block:4.5rem}
+section + section:not(.signup) > .wrap{position:relative}
+section + section:not(.signup) > .wrap::before{content:"";position:absolute;top:-4.5rem;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));height:1px;pointer-events:none;background:var(--line)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:2rem;margin-bottom:2.75rem;align-items:end}
+.sec-head h2{font-size:clamp(2.2rem,4.8vw,3.4rem)}
+.sec-head p{margin:0;max-width:62ch}
+
+/* Manifesto in home */
+.manifesto{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr);gap:2.5rem}
+.manifesto blockquote{margin:0;font-family:var(--body);font-style:italic;font-weight:400;font-size:clamp(1.6rem,3.2vw,2.3rem);line-height:1.18;text-wrap:balance}
+.manifesto .text{position:relative}
+.manifesto .text::before{content:"";position:absolute;left:calc(-1.25rem - 9px);top:0;bottom:0;width:18px;background:var(--crack) no-repeat 0 0/100% 100%}
+.manifesto .text{max-width:62ch}
+.manifesto .text p{margin:0 0 1rem}
+.more{font-family:var(--display);font-weight:600;letter-spacing:.03em;font-size:1.1rem;color:var(--accent);text-decoration:none;border-bottom:1px solid currentColor}
+.more:hover{border-bottom-width:2px}
+
+/* Ecosistema: schede d'archivio con linguetta, tutte allineate e alla stessa altezza; Free Fall è la scheda istituzionale */
+.eco{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2.2rem .8rem;padding-top:1.6rem;align-items:stretch}
+.eco a{position:relative;background:var(--card);padding:1.4rem 1.15rem 1.5rem;text-decoration:none;display:flex;flex-direction:column;gap:.55rem;min-width:0;transition:transform .2s ease}
+.eco a:hover{transform:translateY(-4px)}
+.eco .label{position:absolute;bottom:100%;left:0;max-width:100%;background:inherit;padding:.3rem .7rem .15rem;color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;clip-path:polygon(0 100%,6px 0,calc(100% - 6px) 0,100% 100%)}
+.eco h3{font-size:1.65rem}
+.eco p{margin:0;font-size:.95rem;color:var(--muted)}
+.eco a:nth-child(5){background:var(--inst-bg);color:var(--inst-fg)}
+.eco a:nth-child(5) p{color:var(--inst-muted)}
+.eco a:nth-child(5) .label{color:var(--gold)}
+
+/* Storie: righe di referto, il numero dentro una medaglia */
+.stories{list-style:none;margin:0;padding:0;display:grid}
+.stories li{display:grid;grid-template-columns:4.5rem minmax(0,1fr) auto;gap:1.25rem;align-items:center;padding-block:.9rem;border-bottom:1px dotted var(--muted)}
+.stories li:first-child{border-top:1px dotted var(--muted)}
+.stories .n{width:3.4rem;height:3.4rem;border-radius:50%;border:1.5px solid var(--sand);box-shadow:inset 0 0 0 4px var(--bg),inset 0 0 0 5px var(--line);display:grid;place-items:center;font-family:var(--mono);font-size:.7rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.stories li:nth-child(4) .n{border-color:var(--gold);color:var(--accent)}
+.stories .t{font-family:var(--display);font-weight:600;font-size:1.6rem;line-height:1.05}
+.stories .t small{display:block;font-family:var(--body);font-style:italic;font-weight:400;font-size:.98rem;color:var(--muted);margin-top:.15rem}
+.stories .s{font-family:var(--mono);font-size:.74rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+
+/* Libro + Free Fall: schede con l'angolo spezzato e riparato in oro, composizione sfalsata */
+.duo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:2rem;align-items:start}
+.panel{position:relative;background:var(--card);padding:2.2rem 2rem 2rem;display:flex;flex-direction:column;gap:1rem;clip-path:polygon(0 0,calc(100% - 34px) 0,100% 34px,100% 100%,0 100%)}
+.panel::before{content:"";position:absolute;top:0;right:0;width:34px;height:34px;background:linear-gradient(to bottom left,transparent calc(50% - 2px),var(--seam) calc(50% - 2px),var(--seam) calc(50% + 1px),transparent calc(50% + 1px))}
+.panel + .panel{margin-top:3.5rem;background:var(--inst-bg);color:var(--inst-fg)}
+.panel + .panel .label,.panel + .panel .facts{color:var(--inst-muted)}
+.panel + .panel .more{color:var(--gold)}
+.panel h3{font-size:2.3rem;max-width:16ch}
+.panel p{margin:0;max-width:52ch}
+.panel .facts{font-family:var(--mono);font-size:.76rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:.25rem 0;border-top:1px dotted currentColor;padding-top:.7rem}
+.panel .facts span:not(:last-child)::after{content:"·";margin:0 .6rem}
+.panel .more{align-self:flex-start}
+
+/* Iscrizione: una lastra antracite attraversata dalla cicatrice */
+.signup{background:transparent}
+.signup .wrap{position:relative;overflow:hidden;background:var(--inst-bg);box-shadow:0 0 0 1px var(--inst-line);color:var(--inst-fg);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:2rem;align-items:center;padding-block:3.5rem;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+.signup .wrap > *{position:relative}
+.signup h2{font-size:clamp(2.2rem,4.8vw,3.4rem)}
+.signup p{color:var(--inst-muted);max-width:48ch}
+form{display:flex;gap:.5rem;flex-wrap:wrap}
+input[type=email]{flex:1 1 220px;min-width:0;font:inherit;padding:.8rem 1rem;background:transparent;color:var(--inst-fg);border:0;border-bottom:1px solid var(--inst-muted)}
+input[type=email]::placeholder{color:var(--inst-muted)}
+button{font-family:var(--display);font-weight:600;letter-spacing:.04em;font-size:1.1rem;padding:.75rem 1.4rem;background:var(--chartreuse);color:var(--anthracite);border:0;cursor:pointer}
+button:hover{background:var(--ivory)}
+.formnote{font-family:var(--mono);font-size:.75rem;color:var(--inst-muted);min-height:1.2em;margin-top:.5rem}
+
+footer{padding-block:2.5rem 3rem;font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
+footer ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem 1.5rem}
+footer .colophon{flex-basis:100%;border-top:1px dotted var(--muted);padding-top:1rem;max-width:80ch}
+
+/* Testate delle pagine interne */
+.m-head{background:transparent;color:var(--inst-fg)}
+.m-head .wrap{padding-block:3rem 3.5rem}
+.m-head h1{font-size:clamp(2.8rem,7vw,5.4rem);font-weight:700;line-height:.95;max-width:18ch}
+.m-head p{color:var(--inst-muted);max-width:52ch;font-size:1.15rem;margin:1rem 0 0}
+.m-head p.motto{color:var(--gold);margin:0 0 .9rem}
+.m-head-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:2.5rem 4rem;align-items:end}
+/* Indice del manifesto dentro la testata, come sommario numerato */
+.m-toc ol{list-style:none;margin:0;padding:0;counter-reset:none;border-left:1px solid var(--inst-line);padding-left:1.25rem;display:grid;gap:.2rem}
+.m-toc li{display:grid;grid-template-columns:2rem minmax(0,1fr);align-items:baseline}
+.m-toc li span{font-family:var(--mono);font-size:.72rem;color:var(--gold)}
+.m-toc a{font-family:var(--display);font-weight:500;font-size:1.15rem;text-decoration:none;color:var(--inst-muted)}
+.m-toc a:hover{color:var(--inst-fg)}
+.m-body{padding-block:1rem 4rem}
+.m-body .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:1rem 3rem}
+.m-sec{display:contents}
+.m-sec .side,.m-sec .copy{padding-top:3.4rem;background:linear-gradient(var(--line),var(--line)) 0 0/100% 1px no-repeat}
+.m-sec .side .num{font-family:var(--display);font-weight:700;color:var(--accent);font-size:2.6rem;line-height:1;display:block}
+.m-sec .side .label{display:block;color:var(--accent)}
+.m-sec .side h2{font-size:clamp(1.8rem,3.2vw,2.5rem);margin-top:.5rem}
+.m-sec .copy{padding-bottom:1rem;max-width:62ch}
+.m-sec .copy p{margin:0 0 1.1rem}
+.m-sec:first-child .side,.m-sec:first-child .copy{background:none}
+.pull{font-family:var(--body);font-style:italic;font-size:clamp(1.35rem,2.6vw,1.75rem);line-height:1.25;margin:1.75rem 0 1.75rem 1.5rem;position:relative;text-wrap:balance}
+/* Chiusura delle pagine interne: integrata nel corpo, non più una fascia */
+.coda{grid-column:2;margin-top:3rem;padding-top:2.5rem;display:grid;gap:1.25rem;background:linear-gradient(var(--line),var(--line)) 0 0/100% 1px no-repeat}
+.coda p{margin:0;font-family:var(--body);font-style:italic;font-size:clamp(1.6rem,3.4vw,2.3rem);line-height:1.15;text-wrap:balance}
+.coda .btn.primary{color:var(--anthracite)}
+
+/* Free Fall: quattro tessere di una ceramica riparata, giunture d'oro irregolari */
+.ff-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;background:var(--seam);margin:.75rem 0 1.75rem}
+.ff-items div{background:var(--card);padding:1.4rem 1.3rem 1.5rem;min-width:0}
+.ff-items div:nth-child(1){clip-path:polygon(0 0,100% 0,calc(100% - 5px) 34%,100% 58%,calc(100% - 3px) 100%,64% calc(100% - 6px),31% 100%,0 calc(100% - 2px))}
+.ff-items div:nth-child(2){clip-path:polygon(0 0,100% 0,100% calc(100% - 4px),58% 100%,22% calc(100% - 5px),0 100%,4px 61%,0 30%)}
+.ff-items div:nth-child(3){clip-path:polygon(0 0,38% 4px,70% 0,100% 5px,calc(100% - 4px) 47%,100% 100%,0 100%)}
+.ff-items div:nth-child(4){clip-path:polygon(0 4px,46% 0,80% 6px,100% 0,100% 100%,0 100%,5px 52%)}
+.ff-items h3{font-size:1.45rem;margin-bottom:.4rem}
+.ff-items p{margin:0;font-size:.95rem;color:var(--muted)}
+.ff-form{display:grid;gap:.6rem;max-width:520px}
+.ff-form label{font-family:var(--mono);font-size:.74rem;letter-spacing:.02em;color:var(--inst-muted);margin-top:.4rem}
+.ff-form input,.ff-form textarea{font:inherit;padding:.7rem 0;background:transparent;color:var(--inst-fg);border:0;border-bottom:1px solid var(--inst-muted);width:100%}
+.ff-form textarea{min-height:6rem;resize:vertical;border:1px solid var(--inst-line);padding:.7rem}
+.ff-form button{justify-self:start;margin-top:.5rem}
+
+/* Il libro: l'indice come pagina di un volume, con i puntini di guida */
+.toc{list-style:none;margin:.5rem 0 0;padding:2rem 1.75rem;background:var(--card);outline:1px solid var(--line);outline-offset:-9px;position:relative}
+.toc li{display:flex;align-items:baseline;gap:.9rem;padding-block:.55rem}
+.toc .k{flex:0 0 2.2rem;font-family:var(--mono);font-size:.8rem;color:var(--accent)}
+.toc .t{flex:0 1 auto;min-width:0;font-family:var(--display);font-weight:600;font-size:1.4rem;line-height:1.1}
+.toc .t small{display:block;font-family:var(--body);font-style:italic;font-weight:400;font-size:.92rem;color:var(--muted);margin-top:.2rem}
+.toc .c{flex:1 0 8rem;display:flex;align-items:baseline;gap:.5rem;font-family:var(--mono);font-size:.76rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.toc .c::before{content:"";flex:1;border-bottom:1.5px dotted var(--muted);transform:translateY(-.25em)}
+.toc .c:empty{display:none}
+.toc li.mov{padding-block:.9rem}
+.toc li.mov .k{font-family:var(--display);font-weight:700;font-size:2rem;line-height:.8;color:var(--accent)}
+.toc li.mov .t{font-size:1.85rem}
+
+@media (max-width:860px){
+  .hero .wrap,.sec-head,.manifesto,.duo,.signup .wrap,.m-head-grid{grid-template-columns:minmax(0,1fr)}
+  .hero .wrap{padding-block:2rem 6rem;gap:2rem}
+  .hero-art{justify-self:stretch;max-width:none}
+  .mark{width:55%;margin-left:auto}
+  .slip{left:0;bottom:-3.5rem;width:12rem;max-width:56%}
+  .panel + .panel{margin-top:0}
+  .eco{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .eco a{margin-top:0!important}
+  .ff-items{grid-template-columns:minmax(0,1fr)}
+  .ff-items div:nth-child(n){clip-path:polygon(0 0,100% 0,100% calc(100% - 3px),71% 100%,38% calc(100% - 5px),0 100%)}
+  .ff-items div:last-child{clip-path:none}
+  .m-body .wrap{grid-template-columns:minmax(0,1fr)}
+  .m-sec .copy{background:none;padding-top:.5rem}
+  .coda{grid-column:1}
+  .stories li{grid-template-columns:3.6rem minmax(0,1fr)}
+  .stories .s{grid-column:2}
+  .toc{padding:1.5rem 1.1rem}
+  .toc li{flex-wrap:wrap}
+  .toc .t{flex:1 1 0}
+  .toc .c{flex:0 0 auto;margin-left:3.1rem}
+  .toc .c::before{display:none}
+  .manifesto .text::before{display:none}
+}
+@media (max-width:600px){
+  /* Telefono: intestazione compatta, menu su una riga scorrevole, nota di bozza solo nel colophon */
+  header.site .wrap{padding-block:.9rem .6rem;gap:.6rem}
+  .draft-tag{display:none}
+  nav{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  nav::-webkit-scrollbar{display:none}
+  nav ul{flex-wrap:nowrap;gap:1.1rem;white-space:nowrap;padding-bottom:.3rem}
+  nav a{font-size:1rem}
+  /* Indice del libro: il numero di storie va a capo sotto il titolo */
+  .toc .t{flex:1 1 0}
+  .toc .c{flex:1 0 100%;margin-left:3.1rem}
+}
+@media (max-width:480px){
+  .eco{grid-template-columns:minmax(0,1fr)}
+  .panel{padding:2rem 1.3rem 1.6rem}
+  .panel h3{font-size:2rem}
+}
+@media (prefers-reduced-motion:no-preference){
+  .crack{stroke-dasharray:520;stroke-dashoffset:520;animation:draw 1.6s .3s ease-out forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+}
+
+/* Prova: foto e citazioni */
+.manifesto blockquote cite{display:block;margin-top:1.1rem;font-family:var(--mono);font-style:normal;font-size:.78rem;line-height:1.5;color:var(--muted);letter-spacing:.01em}
+.facce{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6rem;align-items:start}
+.facce figure{margin:0;display:flex;flex-direction:column;gap:.8rem}
+.facce img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;filter:grayscale(1) sepia(.25) contrast(1.05);display:block;background:var(--card)}
+.facce figcaption{font-size:.95rem;color:var(--muted);line-height:1.5}
+.facce figcaption strong{color:var(--fg);font-weight:600}
+.facce figcaption a{display:block;margin-top:.4rem;color:var(--accent);font-family:var(--display);font-size:1.05rem;letter-spacing:.02em;text-decoration:none}
+.facce .credit{display:block;margin-top:.35rem;font-family:var(--mono);font-size:.68rem;color:var(--muted);opacity:.8}
+.facce .ph{aspect-ratio:4/5;border:1.5px dashed var(--muted);display:flex;flex-direction:column;justify-content:center;gap:.6rem;padding:1.4rem;text-align:center;background:var(--card)}
+.facce .ph span{font-family:var(--display);font-size:1.5rem;color:var(--fg)}
+.facce .ph small{font-family:var(--mono);font-size:.72rem;color:var(--muted);line-height:1.5}
+.stories .hook{display:block;font-family:var(--body);font-weight:400;font-size:.98rem;line-height:1.45;color:var(--fg);opacity:.85;margin-top:.45rem;max-width:62ch}
+@media (max-width:860px){.facce{grid-template-columns:minmax(0,1fr)}.facce img,.facce .ph{aspect-ratio:3/2}}
+@media (max-width:560px){.stories .s{display:none}.stories li{grid-template-columns:3.6rem minmax(0,1fr)}}
+</style>
+
+<header class="site"><div class="wrap">
+  <div class="brand-row">
+  <a class="brand" href="#inizio" aria-label="The Beautiful Losers, home">
+    <svg class="brand-logo" viewBox="0 0 679 496" aria-hidden="true"><path fill="#C8A66A" fill-rule="evenodd" d="M0 0 L208 0 L208 83 L154 83 L154 496 L54 496 L54 83 L1 83 L0 82ZM224 0 L317 0 L317 4 L318 4 L320 42 L319 42 L317 49 L320 52 L320 58 L319 58 L319 62 L317 66 L315 67 L315 69 L312 71 L312 73 L308 77 L308 82 L313 86 L313 95 L312 95 L312 100 L310 104 L304 108 L303 115 L305 119 L307 120 L307 122 L309 123 L310 131 L311 131 L310 154 L312 158 L312 166 L309 170 L309 177 L312 182 L311 195 L313 196 L313 198 L316 199 L319 212 L320 212 L319 243 L321 245 L321 255 L320 255 L319 263 L316 267 L315 274 L314 274 L317 296 L310 303 L303 319 L306 323 L305 344 L316 364 L315 381 L316 381 L316 387 L317 387 L317 392 L318 392 L316 414 L320 421 L320 441 L317 444 L317 448 L320 450 L322 457 L323 457 L323 467 L322 467 L320 477 L317 480 L317 484 L322 490 L321 496 L224 496ZM328 0 L376 0 L376 1 L382 1 L382 2 L387 2 L387 3 L396 5 L414 14 L415 16 L417 16 L419 19 L421 19 L426 25 L428 25 L431 28 L431 30 L436 34 L436 36 L439 38 L439 40 L443 44 L449 56 L452 69 L453 69 L453 73 L454 73 L454 79 L455 79 L455 193 L454 193 L452 205 L450 207 L450 210 L447 216 L443 220 L443 222 L439 225 L439 227 L433 233 L431 233 L428 237 L419 241 L418 243 L415 243 L407 247 L403 247 L405 249 L415 251 L421 254 L422 256 L426 257 L427 259 L429 259 L442 272 L447 282 L449 283 L449 286 L453 294 L454 303 L455 303 L455 416 L454 416 L454 422 L453 422 L453 426 L452 426 L449 439 L442 453 L437 458 L437 460 L433 463 L433 465 L424 474 L422 474 L419 478 L409 483 L408 485 L402 488 L399 488 L397 490 L394 490 L388 493 L383 493 L383 494 L378 494 L378 495 L368 495 L368 496 L338 496 L341 477 L345 470 L345 463 L341 460 L340 453 L339 453 L338 436 L339 436 L340 431 L345 425 L346 416 L348 415 L348 413 L350 412 L350 410 L356 403 L356 398 L351 389 L351 372 L347 369 L344 363 L340 360 L338 356 L338 352 L337 352 L337 339 L338 339 L338 335 L340 334 L340 330 L335 327 L333 313 L337 309 L338 305 L333 300 L332 292 L330 289 L330 280 L332 276 L333 267 L335 266 L338 260 L338 257 L341 253 L336 243 L337 228 L339 226 L341 219 L345 216 L346 204 L353 199 L352 193 L350 191 L349 185 L347 183 L346 177 L344 175 L344 172 L341 166 L341 154 L340 153 L341 153 L342 144 L347 134 L354 127 L354 125 L351 122 L350 118 L348 117 L346 110 L342 104 L341 98 L333 85 L334 73 L338 67 L342 54 L340 50 L339 35 L335 27 L334 18 L333 18 L332 11 L331 11ZM476 0 L576 0 L576 410 L679 410 L679 495 L476 495Z"/></svg>
+    <span>THE BEAUTIFUL LOSERS</span>
+  </a>
+  <span class="draft-tag" role="note">Prova di riscrittura della home · non pubblicata</span>
+  </div>
+  <nav aria-label="Principale"><ul>
+    <li><a href="#manifesto">Manifesto</a></li>
+    <li><a href="#storie">Storie</a></li>
+    <li><a href="#libro">Il libro</a></li>
+    <li><a href="#freefall">Free Fall</a></li>
+    <li><a href="#collabora">Collabora</a></li>
+  </ul></nav>
+</div></header>
+
+<main id="view-home">
+<div class="hero cover" id="inizio"><div class="wrap">
+  <div class="cover-frame">
+    <p class="cover-kicker">Storie di sport, di sconfitte, di persone.</p>
+    <h1 class="cover-title">The Beautiful Losers</h1>
+    <p class="cover-sub">Le storie che il tabellino<br>ha dimenticato.</p>
+    <span class="cover-rule" aria-hidden="true"></span>
+    <p class="lede">Olimpiadi di Sydney, 2000. Eric Moussambani, nuotatore della Guinea Equatoriale che ha imparato a nuotare otto mesi prima, resta da solo in vasca per una batteria dei 100 metri stile libero. Ci mette un minuto e cinquantadue secondi. Il pubblico comincia ridendo e finisce urlando il suo nome.</p>
+    <p class="lede" style="margin-top:1rem">Raccontiamo storie così: atleti che hanno perso, sbagliato o scelto. Con precisione, e un po' di ironia.</p>
+    <div class="cta">
+      <a class="btn primary" href="#iscriviti">Ricevi le storie</a>
+      <a class="btn" href="#manifesto">Perché esistiamo</a>
+    </div>
+    <!-- Tabellino Dorando Pietri: tolto temporaneamente il 28/11, da rimettere -->
+  </div>
+</div></div>
+
+<section id="manifesto-intro"><div class="wrap manifesto">
+  <blockquote>«Il mio paese non mi ha mandato a ottomila chilometri di distanza per iniziare una gara. Mi ha mandato per finirla.»<cite>John Stephen Akhwari, maratoneta tanzaniano, arrivato ultimo e zoppicando, più di un'ora dopo il vincitore, alle Olimpiadi di Città del Messico del 1968</cite></blockquote>
+  <div class="text">
+    <p class="label">Il manifesto</p>
+    <p>Tutto comincia da un'immagine. Non lo stadio pieno, non la coppa alzata sotto i coriandoli: la faccia di un atleta che ha appena perso. E che in quella sconfitta ha qualcosa che i vincitori, in quel momento, non hanno.</p>
+    <p>Lo sport è uno dei pochi posti dove la sconfitta è pubblica e definitiva: il tabellino dice quello che dice. Noi raccontiamo quello che il tabellino non dice. Senza trasformare la sconfitta in una vittoria rimandata: vale così com'è.</p>
+    <p>E chi legge, di solito, non pensa all'atleta. Pensa a quella volta in cui si è buttato in qualcosa senza essere pronto. E scopre di non essere stato il solo.</p>
+    <a class="more" href="#manifesto">Leggi il manifesto →</a>
+  </div>
+</div></section>
+
+<section id="facce" aria-labelledby="facce-h"><div class="wrap">
+  <div class="sec-head">
+    <h2 id="facce-h">Prima del risultato, una faccia</h2>
+    <p>Le fotografie che contano non sono quelle del podio. Sono quelle di un momento prima, o di un momento dopo.</p>
+  </div>
+  <div class="facce">
+    <figure>
+      <img src="foto/owens-long.jpg" alt="Luz Long e Jesse Owens camminano a braccetto nello stadio olimpico di Berlino, in tuta, dopo la gara di salto in lungo." loading="lazy">
+      <figcaption><strong>Berlino, Olimpiadi del 1936.</strong> Il saltatore in lungo tedesco Luz Long cammina a braccetto nello stadio con Jesse Owens, l'americano che lo ha appena battuto. Long morirà in guerra nel 1943. <a href="https://thebeautifullosers1.substack.com" target="_blank" rel="noopener">Il fazzoletto, N° 18</a><span class="credit">Foto: autore ignoto, 1936 · pubblico dominio (CC0), Wikimedia Commons</span></figcaption>
+    </figure>
+    <figure>
+      <img src="foto/thorpe.jpg" alt="Jim Thorpe in tenuta da atletica alle Olimpiadi di Stoccolma del 1912." loading="lazy">
+      <figcaption><strong>Stoccolma, Olimpiadi del 1912.</strong> Jim Thorpe, atleta nativo americano, vince pentathlon e decathlon. Pochi mesi dopo gli tolgono le medaglie perché aveva giocato a baseball per pochi dollari. Le riavranno i suoi figli, nel 1983. <a href="https://thebeautifullosers1.substack.com" target="_blank" rel="noopener">Il più grande atleta che non è mai esistito, N° 05</a><span class="credit">Foto: Agence Rol, 1912 · pubblico dominio, Wikimedia Commons</span></figcaption>
+    </figure>
+    <figure class="todo">
+      <div class="ph" role="img" aria-label="Spazio per una fotografia ancora da trovare"><span>Foto da licenziare</span><small>Moussambani in vasca, ultimi metri della batteria dei 100 stile libero · Sydney, 19 settembre 2000 · agenzie (Getty, AP, Reuters)</small></div>
+      <figcaption><strong>Sydney, Olimpiadi del 2000.</strong> Eric Moussambani, nuotatore della Guinea Equatoriale, negli ultimi metri dei suoi 100 stile libero, nuotati da solo dopo la squalifica degli altri due concorrenti della batteria. <a href="https://thebeautifullosers1.substack.com/p/luomo-che-non-sapeva-nuotare" target="_blank" rel="noopener">L'uomo che non sapeva nuotare, N° 01</a></figcaption>
+    </figure>
+  </div>
+</div></section>
+
+<section aria-labelledby="eco-h"><div class="wrap">
+  <div class="sec-head">
+    <h2 id="eco-h">Le storie, in tanti modi</h2>
+    <p>Si comincia leggendo. Poi le storie si ascoltano, si raccontano dal vivo, finiscono in un libro e, a volte, in una sala riunioni.</p>
+  </div>
+  <div class="eco">
+    <a href="#storie"><span class="label">Newsletter</span><h3>Le storie</h3><p>Un racconto ogni due settimane su Substack. La prima è quella del nuotatore che non aveva mai visto una piscina da cinquanta metri.</p></a>
+    <a href="#libro"><span class="label">Publishing</span><h3>Il libro</h3><p>Ventinove storie in tre movimenti, i pensieri laterali del collettivo e una colonna sonora.</p></a>
+    <a href="#podcast"><span class="label">Audio</span><h3>Podcast</h3><p>Le storie lette ad alta voce, e le voci raccolte a bordo campo.</p></a>
+    <a href="#live"><span class="label">On the road</span><h3>Live</h3><p>Racconti dal vivo e uno stand agli eventi sportivi, dove si può raccontare anche la propria.</p></a>
+    <a href="#freefall"><span class="label">Per le organizzazioni</span><h3>Free Fall</h3><p>Una storia, un foglio anonimo, una stanza che si riconosce.</p></a>
+  </div>
+</div></section>
+
+<section id="storie" aria-labelledby="storie-h"><div class="wrap">
+  <div class="sec-head">
+    <h2 id="storie-h">Dall'archivio</h2>
+    <p>Il tabellino registra chi ha vinto. Qui c'è tutto il resto.</p>
+  </div>
+  <ul class="stories">
+    <li><span class="n">N° 25</span><span class="t">Il peso di un rene<small>Jonah Lomu</small><span class="hook">Rugby, Mondiale del 1995: a vent'anni segna quattro mete all'Inghilterra in semifinale. Lo stesso anno arriva la diagnosi della malattia ai reni che lo accompagnerà per tutta la vita.</span></span><span class="s">Rugby</span></li>
+    <li><span class="n">N° 24</span><span class="t">Il mestiere<small>Dino Zandegù</small><span class="hook">Ciclismo, anni Sessanta. Velocista veneto, vince il Giro delle Fiandre del 1967 cantando «'O sole mio» sotto la neve. Ma la sua è la storia del mestiere: correre anche per gli altri.</span></span><span class="s">Ciclismo</span></li>
+    <li><span class="n">N° 23</span><span class="t">L'uomo più alto della stanza<small>Manute Bol</small><span class="hook">Basket, NBA: due metri e trentuno, il giocatore più alto della lega. Guadagna milioni e li spende per il Sudan in guerra. Muore quasi senza soldi.</span></span><span class="s">Basket</span></li>
+    <li><span class="n">N° 22</span><span class="t">Il diritto di tacere<small>Arthur Ashe</small><span class="hook">Tennis, aprile 1992: il campione di Wimbledon del 1975 convoca la stampa prima che lo faccia un giornale e annuncia di avere l'AIDS. Per raccontare la sua storia prima che la raccontino altri.</span></span><span class="s">Tennis</span></li>
+    <li><span class="n">N° 01</span><span class="t">L'uomo che non sapeva nuotare<small>Eric Moussambani · la prima storia</small><span class="hook">Nuoto, Olimpiadi di Sydney 2000: cento metri stile libero in un minuto e cinquantadue secondi, da solo in vasca, davanti a uno stadio che smette di ridere.</span></span><span class="s">Nuoto</span></li>
+  </ul>
+  <p style="margin-top:1.5rem"><a class="more" href="https://thebeautifullosers1.substack.com" target="_blank" rel="noopener">Tutte le storie su Substack →</a></p>
+</div></section>
+
+<section aria-label="Il libro e Free Fall"><div class="wrap duo">
+  <div class="panel" id="libro-intro">
+    <span class="label">Il libro · prossimamente</span>
+    <h3>Ci si riconosce di più in un winner o in un loser?</h3>
+    <p>Ventinove storie che non si sono mai incontrate. Un pugile panamense che a New Orleans, nel 1980, si gira verso l'arbitro e dice «No más». Un saltatore con gli sci inglese, occhiali spessi, alle Olimpiadi invernali di Calgary del 1988. Un golfista francese che all'ultima buca dell'Open di golf del 1999 si toglie le scarpe e scende in un ruscello. Messe una accanto all'altra, si fanno le stesse domande.</p>
+    <div class="facts"><span>3 movimenti</span><span>29 storie</span><span>Pensieri laterali</span><span>Colonna sonora</span></div>
+    <a class="more" href="#libro">Scopri il libro →</a>
+  </div>
+  <div class="panel" id="freefall-intro">
+    <span class="label">Free Fall · per aziende e organizzazioni</span>
+    <h3>Una storia, un foglio, una stanza</h3>
+    <p>Raccontiamo una storia dell'archivio. Poi ognuno scrive su un foglio, senza firmarlo, quale momento della sua vita gli è tornato in mente. I foglietti si leggono ad alta voce, e la stanza scopre quello che scopre sempre: che nessuno lì dentro è arrivato fin qui senza perdere qualcosa.</p>
+    <div class="facts"><span>Una storia vera</span><span>Foglietti anonimi</span><span>Lettura ad alta voce</span></div>
+    <a class="more" href="#freefall">Scopri Free Fall →</a>
+  </div>
+</div></section>
+
+<section id="collabora" aria-labelledby="coll-h"><div class="wrap sec-head" style="margin-bottom:0">
+  <h2 id="coll-h">Collaborare con TBL</h2>
+  <div>
+    <p>Associazioni sportive, aziende, scuole, enti del territorio. Se avete una stanza dove raccontare una storia, o una storia che merita una stanza, scriveteci. Il resto lo costruiamo insieme.</p>
+    <p style="margin-top:1rem"><a class="more" href="#collabora">Scrivici →</a></p>
+  </div>
+</div></section>
+
+<section class="signup" id="iscriviti" aria-labelledby="sign-h"><div class="wrap">
+  <div>
+    <h2 id="sign-h">Ricevi le storie</h2>
+    <p>Una storia ogni due settimane. Nessun risultato garantito.</p>
+  </div>
+  <div>
+    <form id="signup-form" novalidate>
+      <label class="label" for="email" style="flex-basis:100%;color:var(--inst-muted)">Indirizzo email</label>
+      <input type="email" id="email" name="email" placeholder="nome@esempio.it" autocomplete="email" required>
+      <button type="submit">Iscriviti</button>
+    </form>
+    <p class="formnote" id="formnote" aria-live="polite"></p>
+  </div>
+</div></section>
+</main>
+
+<main id="view-manifesto" hidden>
+<div class="m-head"><div class="wrap m-head-grid">
+  <div>
+  <p class="motto">Il manifesto</p>
+  <h1>Fallen, not broken.</h1>
+  <p>Perché esistiamo, che cosa raccontiamo e da dove viene il nostro modo di guardare alle sconfitte.</p>
+  </div>
+  <nav class="m-toc" aria-label="Sezioni del manifesto"><ol>
+    <li><span>I</span><a href="#m-perche" data-jump>Perché esistiamo</a></li>
+    <li><span>II</span><a href="#m-cosa" data-jump>Cos'è TBL</a></li>
+    <li><span>III</span><a href="#m-sguardo" data-jump>Un modo diverso</a></li>
+    <li><span>IV</span><a href="#m-chi" data-jump>Chi sono i Beautiful Losers</a></li>
+    <li><span>V</span><a href="#m-antifragile" data-jump>Antifragilità</a></li>
+    <li><span>VI</span><a href="#m-sport" data-jump>Lo sport</a></li>
+    <li><span>VII</span><a href="#m-medaglia" data-jump>Il simbolo</a></li>
+  </ol></nav>
+</div></div>
+
+<div class="m-body"><div class="wrap">
+  <div class="m-sec" id="m-perche">
+    <div class="side"><span class="num">I</span><h2>Perché esistiamo</h2></div>
+    <div class="copy">
+      <p>Viviamo in un'epoca che ha sviluppato un rapporto quasi ossessivo con la performance. Ogni giorno veniamo esposti a classifiche, graduatorie, risultati, ranking e metriche che ci aiutano a identificare immediatamente chi ha vinto. Molto più raramente, però, ci aiutano a comprendere ciò che accade a tutti gli altri.</p>
+      <p>Eppure la maggior parte delle esperienze che definiscono una persona non nasce da una vittoria. Nasce da una scelta difficile, da una deviazione di percorso, da un fallimento, da un errore o da una perdita che costringe a rimettere in discussione ciò che si pensava di sapere di sé.</p>
+      <p class="pull">The Beautiful Losers nasce da questa consapevolezza.</p>
+      <p>Non per celebrare la sconfitta. Ma per raccontare ciò che accade quando una frattura diventa fonte di significato, crescita e trasformazione.</p>
+    </div>
+  </div>
+
+  <div class="m-sec" id="m-cosa">
+    <div class="side"><span class="num">II</span><h2>Cos'è The Beautiful Losers</h2></div>
+    <div class="copy">
+      <p>The Beautiful Losers è un progetto editoriale e culturale nato nel 2026 per raccontare storie che la narrativa tradizionale tende a ignorare.</p>
+      <p>Sono storie di persone che hanno perso qualcosa: una gara, una carriera, una reputazione, un'opportunità, una battaglia personale. Ma sono soprattutto storie di persone che, attraverso quella perdita, hanno costruito una nuova relazione con se stesse e con il mondo.</p>
+    </div>
+  </div>
+
+  <div class="m-sec" id="m-sguardo">
+    <div class="side"><span class="num">III</span><h2>Un modo diverso di guardare le storie</h2></div>
+    <div class="copy">
+      <p>Ogni epoca costruisce le proprie narrazioni dominanti. Alcune vengono celebrate, altre dimenticate. Nella maggior parte dei casi questa selezione avviene attraverso un criterio semplice: il risultato.</p>
+      <p class="pull">Chi vince entra nella storia. Chi perde ne esce.</p>
+      <p>TBL mette in discussione questo meccanismo: non ricostruisce una storia partendo dal suo esito, ma cerca ciò che racconta dell'esperienza umana. È un archivio di interpretazioni, in cui il racconto illumina ciò che spesso rimane invisibile dietro il risultato finale.</p>
+    </div>
+  </div>
+
+  <div class="m-sec" id="m-chi">
+    <div class="side"><span class="num">IV</span><h2>Chi sono i Beautiful Losers</h2></div>
+    <div class="copy">
+      <p>Quando si incontra per la prima volta il nome The Beautiful Losers è naturale concentrarsi sulla parola "losers". È la parola che attira l'attenzione, che genera curiosità e che sembra definire immediatamente il territorio del progetto. Eppure, osservando con attenzione le storie che popolano il nostro archivio, emerge una realtà più complessa.</p>
+      <p class="pull">Un beautiful loser non è una persona definita dalla propria caduta.</p>
+      <p>È una persona che attraversa una caduta e ne esce diversa da come vi era entrata.</p>
+      <p>Ci interessa lo spazio che si apre dopo una caduta: il modo in cui una persona rielabora una delusione, affronta le conseguenze delle proprie scelte o trova una nuova direzione quando quella immaginata si interrompe. È lì che una semplice sconfitta smette di essere soltanto un risultato e diventa una storia che continua ad avere qualcosa da dirci.</p>
+    </div>
+  </div>
+
+  <div class="m-sec" id="m-antifragile">
+    <div class="side"><span class="num">V</span><h2>Antifragilità</h2></div>
+    <div class="copy">
+      <p>Uno dei concetti che più influenzano la filosofia di TBL è l'antifragilità. Secondo Nassim Nicholas Taleb, non è antifragile ciò che resiste agli urti, ma ciò che riesce a crescere grazie ad essi. Un sistema antifragile non torna semplicemente al punto di partenza: utilizza la crisi per trasformarsi.</p>
+      <p>Questa idea trova una rappresentazione particolarmente efficace nel Kintsugi, l'antica pratica giapponese che consiste nel riparare una ceramica rotta utilizzando l'oro per evidenziarne le crepe anziché nasconderle. Nel Kintsugi la frattura non viene cancellata, perché è considerata parte della storia dell'oggetto.</p>
+      <p class="pull">Ciò che si è spezzato non torna a essere come prima. Diventa qualcosa di nuovo.</p>
+      <p>E porta visibilmente il segno della propria trasformazione.</p>
+    </div>
+  </div>
+
+  <div class="m-sec" id="m-sport">
+    <div class="side"><span class="num">VI</span><h2>Lo sport come porta d'accesso</h2></div>
+    <div class="copy">
+      <p>Lo sport è uno dei pochi contesti che rende visibile ciò che normalmente nel lavoro rimane nascosto. Ogni atleta sperimenta sconfitte, errori, aspettative disattese, pressioni esterne e momenti di difficoltà. Eppure nessuno considera una sconfitta sportiva come la fine del percorso. Al contrario, proprio attraverso la gestione delle cadute si sviluppano consapevolezza, resilienza, capacità di apprendere e miglioramento continuo.</p>
+      <p>Lo sport offre quindi un linguaggio universale e immediatamente comprensibile per affrontare un tema che riguarda ogni organizzazione: il rapporto tra fallimento, crescita e apprendimento. Attraverso lo sport è possibile parlare di impegno, rispetto, collaborazione, leadership, inclusione, resilienza e crescita personale in modo concreto e non teorico.</p>
+      <p>TBL utilizza lo sport come porta d'accesso, ma la sua visione è molto più ampia: costruire un ecosistema nel quale educazione, cultura, innovazione, benessere, partecipazione civica e sviluppo professionale possano dialogare tra loro, generando opportunità concrete per i giovani e per il territorio.</p>
+      <p class="pull">Lo sport rappresenta l'inizio del percorso. Non il suo confine.</p>
+    </div>
+  </div>
+
+  <div class="m-sec" id="m-medaglia">
+    <div class="side"><span class="num">VII</span><h2>La medaglia e la cicatrice</h2></div>
+    <div class="copy">
+      <p>La medaglia racconta immediatamente il quarto posto, la sconfitta sportiva, l'ironia nei confronti della retorica della vittoria e quella forma di anti-podio che è sempre stata al centro della filosofia di TBL.</p>
+      <p>Al suo interno vive il monogramma attraversato dalla cicatrice d'oro. La medaglia continua a rappresentare le radici del progetto, il monogramma Kintsugi ne rappresenta l'evoluzione. L'immagine racconta insieme le due anime di TBL: da una parte la sconfitta e la memoria, dall'altra la crescita e la trasformazione.</p>
+    </div>
+  </div>
+  <div class="coda">
+    <p>Le storie che il tabellino ha dimenticato.</p>
+    <div class="cta"><a class="btn primary" href="#iscriviti">Ricevi le storie</a><a class="btn" href="#storie">Leggi l'archivio</a></div>
+  </div>
+</div></div>
+
+</main>
+
+<main id="view-freefall" hidden>
+<div class="m-head"><div class="wrap">
+  <p class="motto">Free Fall · per aziende e organizzazioni</p>
+  <h1>Ciò che accade quando il successo non arriva.</h1>
+  <p>Un percorso esperienziale per leggere le esperienze difficili del lavoro e trasformarle in apprendimento, per le persone e per i team.</p>
+  <div class="cta" style="margin-top:2rem"><a class="btn primary" href="#ff-contatto">Richiedi informazioni</a><a class="btn" href="#ff-percorso">Come funziona</a></div>
+</div></div>
+
+<div class="m-body"><div class="wrap">
+  <div class="m-sec" id="ff-contesto">
+    <div class="side"><span class="label">Il contesto</span><h2>Si parla di successo. Raramente di tutto il resto.</h2></div>
+    <div class="copy">
+      <p>Le aziende e le organizzazioni si muovono in contesti di cambiamento continuo, complessità crescente e forte pressione sui risultati. Alle persone si chiede di prendere decisioni, assumersi responsabilità, collaborare e affrontare situazioni nuove senza riferimenti consolidati.</p>
+      <p>Si parla continuamente di successo, ma molto raramente di ciò che accade quando il successo non arriva. Eppure è proprio in quei momenti che si formano la cultura organizzativa, la leadership e la capacità di affrontare il cambiamento.</p>
+      <p class="pull">Progetti mancati, decisioni sbagliate, occasioni perse.</p>
+      <p>Sono esperienze comuni nella vita di ogni professionista e di ogni team. Raramente diventano oggetto di un'elaborazione condivisa capace di generare apprendimento: più spesso vengono archiviate in fretta, semplificate o rilette soltanto attraverso il loro esito.</p>
+    </div>
+  </div>
+
+  <div class="m-sec" id="ff-percorso">
+    <div class="side"><span class="label">Il percorso</span><h2>Uno spazio strutturato per guardare una caduta da più lati</h2></div>
+    <div class="copy">
+      <p>Free Fall esplora il modo in cui attribuiamo significato alle esperienze difficili, e come quelle interpretazioni influenzano emozioni, comportamenti, relazioni e decisioni. I partecipanti osservano uno stesso evento da prospettive diverse, e vedono i meccanismi con cui costruiamo giudizi, convinzioni e rappresentazioni della realtà.</p>
+      <div class="ff-items">
+        <div><h3>Narrazioni reali</h3><p>Le storie dell'archivio TBL come punto di partenza: cadute vere, raccontate per intero.</p></div>
+        <div><h3>Dinamiche di gruppo</h3><p>Il confronto tra le letture diverse che ognuno dà dello stesso fatto.</p></div>
+        <div><h3>Simulazioni</h3><p>Situazioni da attraversare insieme, per vedere come si prendono le decisioni sotto pressione.</p></div>
+        <div><h3>Riflessione guidata</h3><p>Momenti per rielaborare ciò che è emerso e portarlo nel proprio lavoro.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="m-sec" id="ff-obiettivo">
+    <div class="side"><span class="label">L'obiettivo</span><h2>Non analizzare l'errore. Imparare a leggerlo.</h2></div>
+    <div class="copy">
+      <p>L'obiettivo non è cercare colpe o soluzioni predefinite. È sviluppare una maggiore capacità di leggere la complessità delle esperienze professionali, riconoscere il valore dell'apprendimento che ne può derivare e trasformare ciò che all'inizio appare come una caduta in una risorsa per la crescita individuale e collettiva.</p>
+      <p class="pull">Lo sport rende visibile ciò che nel lavoro resta nascosto.</p>
+      <p>Ogni atleta conosce sconfitte, errori e aspettative disattese, e nessuno considera una sconfitta sportiva la fine del percorso. Per questo Free Fall usa il linguaggio dello sport per parlare di leadership, collaborazione e resilienza in modo concreto. <a class="more" href="#m-sport">Dal manifesto →</a></p>
+    </div>
+  </div>
+</div></div>
+
+<div class="signup" id="ff-contatto"><div class="wrap" style="padding-block:3.5rem">
+  <div>
+    <h2>Portare Free Fall nella tua organizzazione</h2>
+    <p>Raccontaci chi siete e che cosa state attraversando: costruiamo il percorso a partire dalle vostre esigenze, non da un modello da replicare.</p>
+  </div>
+  <form class="ff-form" id="ff-form" novalidate>
+    <label for="ff-nome">Nome e organizzazione</label>
+    <input id="ff-nome" name="nome" autocomplete="organization" required>
+    <label for="ff-email">Email</label>
+    <input id="ff-email" name="email" type="email" autocomplete="email" required>
+    <label for="ff-msg">Di cosa avete bisogno</label>
+    <textarea id="ff-msg" name="messaggio"></textarea>
+    <button type="submit">Invia la richiesta</button>
+    <p class="formnote" id="ff-note" aria-live="polite"></p>
+  </form>
+</div></div>
+</main>
+
+<main id="view-libro" hidden>
+<div class="m-head"><div class="wrap">
+  <p class="motto">Il libro · prossimamente</p>
+  <h1>Ci si riconosce di più in un winner o in un loser?</h1>
+  <p>Le storie di The Beautiful Losers raccolte per la prima volta in un volume, in tre movimenti.</p>
+  <div class="cta" style="margin-top:2rem"><a class="btn primary" href="#iscriviti">Avvisami all'uscita</a><a class="btn" href="#lb-indice">Dentro il libro</a></div>
+</div></div>
+
+<div class="m-body"><div class="wrap">
+  <div class="m-sec" id="lb-domanda">
+    <div class="side"><span class="label">Da dove nasce</span><h2>Una domanda che accompagna il progetto da sempre</h2></div>
+    <div class="copy">
+      <p>Ci si riconosce di più in un winner o in un loser? La risposta che emerge più spesso è meno scontata di quanto si possa immaginare.</p>
+      <p>Al di là delle vittorie che celebriamo e dei traguardi che ricordiamo, la maggior parte delle persone ha sperimentato cadute, rinunce, cambi di rotta, occasioni mancate o risultati che non hanno corrisposto alle aspettative.</p>
+      <p>Eppure queste storie trovano raramente spazio nel racconto pubblico. La narrazione dominante ci ha abituati a considerare l'insuccesso accettabile solo quando è il capitolo iniziale di una vittoria successiva.</p>
+      <p class="pull">Quando quel lieto fine non arriva, spesso resta soltanto il silenzio.</p>
+    </div>
+  </div>
+
+  <div class="m-sec" id="lb-volume">
+    <div class="side"><span class="label">Il volume</span><h2>Storie che non si sono mai incontrate</h2></div>
+    <div class="copy">
+      <p>Dopo mesi di pubblicazioni, racconti e testimonianze raccolte attraverso The Beautiful Losers, il progetto prende forma in un volume che riunisce storie apparentemente lontane tra loro e le fa dialogare per la prima volta nello stesso spazio.</p>
+      <p>Persone che non si sono mai incontrate, che vengono da mondi diversi e hanno attraversato esperienze differenti, finiscono per confrontarsi sulle stesse domande: cosa resta quando il risultato non arriva? Come cambia lo sguardo su una sconfitta con il passare del tempo? È possibile trovare significato anche in ciò che non è andato come previsto?</p>
+      <p class="pull">Alcune delle storie più importanti trovano il coraggio di interrompere il silenzio.</p>
+    </div>
+  </div>
+
+  <div class="m-sec" id="lb-indice">
+    <div class="side"><span class="label">Dentro il libro</span><h2>L'indice</h2></div>
+    <div class="copy">
+      <ol class="toc">
+        <li><span class="k">—</span><span class="t">Prologo</span><span class="c"></span></li>
+        <li><span class="k">—</span><span class="t">Nota del collettivo</span><span class="c"></span></li>
+        <li class="mov"><span class="k">I</span><span class="t">La sconfitta<small>Si apre con No Más, L'aquila che non volava, L'uomo scalzo nel ruscello</small></span><span class="c">12 storie</span></li>
+        <li class="mov"><span class="k">II</span><span class="t">Il gesto</span><span class="c">9 storie</span></li>
+        <li class="mov"><span class="k">III</span><span class="t">Ciò che resta</span><span class="c">8 storie</span></li>
+        <li><span class="k">—</span><span class="t">Pensieri laterali<small>Le riflessioni dei fondatori, tra cui «Non siamo bug»</small></span><span class="c"></span></li>
+        <li><span class="k">♪</span><span class="t">La colonna sonora<small>I brani che accompagnano le storie, ognuno con il suo «è TBL perché…». Tutti in una playlist</small></span><span class="c"></span></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="m-sec" id="lb-matita">
+    <div class="side"><span class="label">Un contributo speciale</span><h2>Tre storie in un'altra lingua</h2></div>
+    <div class="copy">
+      <p>Con l'associazione Matita Parlante di Piacenza, un gruppo di ragazzi ha scelto tre storie del libro e ne ha fatto un'illustrazione e una traduzione nei simboli della Comunicazione Aumentativa e Alternativa. Le tre storie compaiono nel volume anche in questa forma.</p>
+    </div>
+  </div>
+  <div class="coda">
+    <p>Le storie che il tabellino ha dimenticato.</p>
+    <div class="cta"><a class="btn primary" href="#iscriviti">Avvisami all'uscita</a><a class="btn" href="#storie">Leggi l'archivio</a></div>
+  </div>
+</div></div>
+
+</main>
+
+<footer><div class="wrap">
+  <span>The Beautiful Losers · collettivo editoriale · 2026</span>
+  <ul><li>Sito</li><li>Email</li><li>Instagram</li><li><a href="https://thebeautifullosers1.substack.com" target="_blank" rel="noopener">Substack</a></li></ul>
+  <p class="colophon">Testi: TBL_Presentazione (Giorgia/Marco, nov 2026). Sfondo e colore del logo: copertina «La Memoria» (simulazione del 4/11). Logo: sigla in oro piatto, ricalcata dalla copertina.</p>
+</div></footer>
+
+<script>
+(function () {
+  var views = {
+    home: document.getElementById('view-home'),
+    manifesto: document.getElementById('view-manifesto'),
+    freefall: document.getElementById('view-freefall'),
+    libro: document.getElementById('view-libro')
+  };
+  var navLinks = document.querySelectorAll('header.site nav a');
+  function viewFor(hash) {
+    if (hash === 'manifesto' || hash.indexOf('m-') === 0) return 'manifesto';
+    if (hash === 'freefall' || hash.indexOf('ff-') === 0) return 'freefall';
+    if (hash === 'libro' || hash.indexOf('lb-') === 0) return 'libro';
+    return 'home';
+  }
+  function route() {
+    var hash = location.hash.replace('#', '');
+    var view = viewFor(hash);
+    Object.keys(views).forEach(function (k) { views[k].hidden = k !== view; });
+    navLinks.forEach(function (a) {
+      if (view !== 'home' && a.getAttribute('href') === '#' + view) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+    var target = hash && hash !== view ? document.getElementById(hash) : null;
+    if (target && target.classList.contains('m-sec')) target = target.firstElementChild;
+    if (target) target.scrollIntoView();
+    else window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', route);
+  route();
+})();
+document.getElementById('signup-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var email = document.getElementById('email');
+  var note = document.getElementById('formnote');
+  if (!email.value || !email.checkValidity()) { note.textContent = 'Inserisci un indirizzo email valido.'; email.focus(); return; }
+  note.textContent = 'Bozza: nel sito vero questo modulo porterà all\'iscrizione su Substack.';
+});
+document.getElementById('ff-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var note = document.getElementById('ff-note');
+  var nome = document.getElementById('ff-nome');
+  var email = document.getElementById('ff-email');
+  if (!nome.value.trim()) { note.textContent = 'Scrivi il tuo nome e l\'organizzazione.'; nome.focus(); return; }
+  if (!email.value || !email.checkValidity()) { note.textContent = 'Inserisci un indirizzo email valido.'; email.focus(); return; }
+  note.textContent = 'Bozza: nel sito vero la richiesta arriverà alla casella di TBL.';
+});
+</script>
