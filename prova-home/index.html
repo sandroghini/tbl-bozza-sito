@@ -286,22 +286,35 @@ footer .colophon{flex-basis:100%;border-top:1px dotted var(--muted);padding-top:
 
 /* Prova: hero a due colonne con foto di sfondo */
 .hero.split{position:relative;overflow:hidden;background:#050505;color:var(--inst-fg);isolation:isolate}
-.hero-bg{position:absolute;top:0;bottom:0;right:0;width:78%;z-index:-1;background:url("foto/thorpe-hero.jpg") 30% 22%/cover no-repeat;filter:grayscale(1) sepia(.2);opacity:.42}
-.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#050505 0%,rgba(5,5,5,.75) 22%,rgba(5,5,5,0) 55%),linear-gradient(0deg,#050505 0%,rgba(5,5,5,0) 28%),linear-gradient(180deg,#050505 0%,rgba(5,5,5,0) 14%)}
+.hero-bgs{position:absolute;top:0;bottom:0;right:0;width:78%;z-index:-1}
+.hero-bg{position:absolute;inset:0;background-size:cover;background-repeat:no-repeat;filter:grayscale(1) sepia(.2);opacity:0;transition:opacity 1.4s ease}
+.hero-bg.is-on{opacity:.42}
+.hero-bgs::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#050505 0%,rgba(5,5,5,.75) 22%,rgba(5,5,5,0) 55%),linear-gradient(0deg,#050505 0%,rgba(5,5,5,0) 28%),linear-gradient(180deg,#050505 0%,rgba(5,5,5,0) 14%)}
+.slides{display:grid}
+.slide{grid-area:1/1;visibility:hidden;opacity:0;transform:translateY(6px);transition:opacity .9s ease,transform .9s ease,visibility 0s linear .9s}
+.slide.is-on{visibility:visible;opacity:1;transform:none;transition:opacity .9s ease .25s,transform .9s ease .25s,visibility 0s}
+.more.soon{display:inline-block;font-family:var(--mono);font-size:.74rem;color:var(--inst-muted);text-decoration:none}
+.dots{display:flex;gap:.55rem;margin-top:1.2rem}
+.dot{width:34px;height:20px;padding:0;border:0;background:transparent;cursor:pointer;position:relative}
+.dot::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:var(--inst-muted);opacity:.5;transition:background .3s,opacity .3s}
+.dot[aria-current="true"]::before{background:#C8A66A;opacity:1}
+.credit-i{display:none}.credit-i.is-on{display:inline}
+@media (prefers-reduced-motion: reduce){.hero-bg,.slide,.slide.is-on{transition:none;transform:none}}
 .hero.split .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3rem;align-items:center;min-height:min(82vh,760px);padding-block:4rem 5rem}
 .hero-id{display:grid;gap:1.4rem;justify-items:start}
 .hero-id .cover-title{max-width:12ch}
 .hero-id .cta{margin-top:.6rem}
 .hero-story{max-width:46ch;justify-self:end;font-size:1.08rem;line-height:1.6;text-shadow:0 1px 12px rgba(0,0,0,.9)}
 .hero-story p{margin:0 0 1rem}
+.hero-story .slide{min-height:0}
 .hero-story .label{color:#C8A66A}
 .hero-coda{font-style:italic;color:#C8A66A}
 .hero-story .more{color:var(--inst-fg)}
 .hero-credit{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:.8rem;margin:0;font-family:var(--mono);font-size:.64rem;color:var(--inst-muted);opacity:.75}
 @media (max-width:860px){
   .hero.split .wrap{grid-template-columns:minmax(0,1fr);min-height:0;padding-block:2.5rem 4rem;gap:2.2rem}
-  .hero-bg{width:100%;background-position:28% 20%;opacity:.32}
-  .hero-bg::after{background:linear-gradient(180deg,#050505 0%,rgba(5,5,5,.2) 25%,rgba(5,5,5,.55) 60%,#050505 100%)}
+  .hero-bgs{width:100%}.hero-bg.is-on{opacity:.32}
+  .hero-bgs::after{background:linear-gradient(180deg,#050505 0%,rgba(5,5,5,.2) 25%,rgba(5,5,5,.55) 60%,#050505 100%)}
   .hero-story{justify-self:start}
   .hero-credit{left:max(16px,env(safe-area-inset-left,0px))}
 }
@@ -327,7 +340,11 @@ footer .colophon{flex-basis:100%;border-top:1px dotted var(--muted);padding-top:
 
 <main id="view-home">
 <div class="hero split" id="inizio">
-  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-bgs" aria-hidden="true">
+    <div class="hero-bg is-on" style="background-image:url('foto/thorpe-hero.jpg');background-position:30% 22%"></div>
+    <div class="hero-bg" style="background-image:url('foto/bol-hero.jpg');background-position:40% 15%"></div>
+    <div class="hero-bg" style="background-image:url('foto/fignon-hero.jpg');background-position:35% 30%"></div>
+  </div>
   <div class="wrap">
     <div class="hero-id">
       <p class="cover-kicker">Storie di sport, di sconfitte, di persone.</p>
@@ -338,18 +355,65 @@ footer .colophon{flex-basis:100%;border-top:1px dotted var(--muted);padding-top:
         <a class="btn" href="#manifesto">Perché esistiamo</a>
       </div>
     </div>
-    <div class="hero-story">
-      <p class="label">N° 05 · Atletica · Stoccolma 1912</p>
-      <p>Olimpiadi di Stoccolma, 1912. Jim Thorpe, atleta nativo americano della nazione Sac and Fox, vince il pentathlon e il decathlon. Il re di Svezia gli dice che è il più grande atleta del mondo.</p>
-      <p>Pochi mesi dopo un giornale scopre che, da ragazzo, aveva giocato a baseball per due dollari a partita. Gli tolgono titoli e medaglie. Il suo nome sparisce dal tabellino.</p>
-      <p>Lo rimetteranno al suo posto nel 2022, sessantanove anni dopo la sua morte.</p>
+    <div class="hero-story" aria-roledescription="carosello" aria-label="Tre storie dall'archivio">
+      <div class="slides">
+        <article class="slide is-on" aria-label="1 di 3">
+          <p class="label">N° 05 · Atletica · Stoccolma 1912</p>
+          <p>Olimpiadi di Stoccolma, 1912. Jim Thorpe, atleta nativo americano della nazione Sac and Fox, vince il pentathlon e il decathlon. Il re di Svezia gli dice che è il più grande atleta del mondo.</p>
+          <p>Pochi mesi dopo un giornale scopre che, da ragazzo, aveva giocato a baseball per due dollari a partita. Gli tolgono titoli e medaglie. Il suo nome sparisce dal tabellino.</p>
+          <p>Lo rimetteranno al suo posto nel 2022, sessantanove anni dopo la sua morte.</p>
+          <a class="more" href="https://thebeautifullosers1.substack.com/p/il-piu-grande-atleta-che-non-e-mai" target="_blank" rel="noopener">Leggi «Il più grande atleta che non è mai esistito» →</a>
+        </article>
+        <article class="slide" aria-label="2 di 3" aria-hidden="true">
+          <p class="label">N° 23 · Basket · NBA 1985–1995</p>
+          <p>Manute Bol, Dinka del Sud Sudan, è alto due metri e trentuno: uno dei due giocatori più alti mai passati per la NBA. Si presenta al draft del 1985 per guadagnare i soldi con cui far uscire la sorella dal Sudan.</p>
+          <p>In dieci stagioni stoppa più tiri di quanti punti segni: è l'unico nella storia della lega a ritirarsi così. Gran parte di quello che guadagna finisce al Sudan in guerra.</p>
+          <p>Muore nel 2010. Il Sud Sudan diventerà indipendente l'anno dopo.</p>
+          <span class="more soon">«L'uomo più alto della stanza» · presto su Substack</span>
+        </article>
+        <article class="slide" aria-label="3 di 3" aria-hidden="true">
+          <p class="label">N° 33 · Ciclismo · Tour de France 1989</p>
+          <p>Giugno 1989: Laurent Fignon vince il Giro d'Italia, braccia al cielo. Tre settimane dopo è al Tour de France.</p>
+          <p>All'ultima tappa, una cronometro di ventiquattro chilometri da Versailles agli Champs-Élysées, ha cinquanta secondi di vantaggio su Greg LeMond. LeMond ha il manubrio da triathlon. Fignon corre senza casco, con il codino al vento.</p>
+          <p>Perde il Tour per otto secondi. È ancora lo scarto più piccolo della storia.</p>
+          <span class="more soon">«Il codino» · in lavorazione</span>
+        </article>
+      </div>
       <p class="hero-coda">Raccontiamo storie così: atleti che hanno perso, sbagliato o scelto. Con precisione, e un po' di ironia.</p>
-      <a class="more" href="https://thebeautifullosers1.substack.com/p/il-piu-grande-atleta-che-non-e-mai" target="_blank" rel="noopener">Leggi «Il più grande atleta che non è mai esistito» →</a>
+      <div class="dots" role="group" aria-label="Scegli la storia">
+        <button type="button" class="dot" aria-label="Jim Thorpe, Stoccolma 1912" aria-current="true"></button>
+        <button type="button" class="dot" aria-label="Manute Bol, NBA"></button>
+        <button type="button" class="dot" aria-label="Laurent Fignon, Tour de France 1989"></button>
+      </div>
     </div>
   </div>
-  <p class="hero-credit">Foto: Jim Thorpe alle Olimpiadi di Stoccolma, 1912 · pubblico dominio, Wikimedia Commons</p>
+  <p class="hero-credit"><span class="credit-i is-on">Foto: Jim Thorpe alle Olimpiadi di Stoccolma, 1912 · pubblico dominio, Wikimedia Commons</span><span class="credit-i">Foto: Manute Bol con la University of Bridgeport, 1984 · pubblico dominio, Wikimedia Commons</span><span class="credit-i">Foto: Laurent Fignon in maglia rosa al Giro d'Italia 1989 · Massimo Nicolodi, CC BY 2.0, Wikimedia Commons</span></p>
   <!-- Tabellino Dorando Pietri: tolto temporaneamente il 28/11, da rimettere -->
 </div>
+
+<script>
+(function(){
+  var hero=document.getElementById('inizio');
+  var slides=hero.querySelectorAll('.slide'), bgs=hero.querySelectorAll('.hero-bg'), dots=hero.querySelectorAll('.dot'), credits=hero.querySelectorAll('.credit-i');
+  var i=0, timer=null, paused=false;
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(n){
+    i=(n+slides.length)%slides.length;
+    slides.forEach(function(el,k){var on=k===i;el.classList.toggle('is-on',on);if(on)el.removeAttribute('aria-hidden');else el.setAttribute('aria-hidden','true');});
+    bgs.forEach(function(el,k){el.classList.toggle('is-on',k===i);});
+    credits.forEach(function(el,k){el.classList.toggle('is-on',k===i);});
+    dots.forEach(function(el,k){if(k===i)el.setAttribute('aria-current','true');else el.removeAttribute('aria-current');});
+  }
+  function start(){ if(reduce||timer) return; timer=setInterval(function(){ if(!paused) show(i+1); },11000); }
+  dots.forEach(function(d,k){ d.addEventListener('click',function(){ show(k); clearInterval(timer); timer=null; start(); }); });
+  var box=hero.querySelector('.hero-story');
+  box.addEventListener('mouseenter',function(){paused=true;});
+  box.addEventListener('mouseleave',function(){paused=false;});
+  box.addEventListener('focusin',function(){paused=true;});
+  box.addEventListener('focusout',function(){paused=false;});
+  start();
+})();
+</script>
 
 <section id="manifesto-intro"><div class="wrap manifesto">
   <blockquote>«Il mio paese non mi ha mandato a ottomila chilometri di distanza per iniziare una gara. Mi ha mandato per finirla.»<cite>John Stephen Akhwari, maratoneta tanzaniano, arrivato ultimo e zoppicando, più di un'ora dopo il vincitore, alle Olimpiadi di Città del Messico del 1968</cite></blockquote>
@@ -454,7 +518,7 @@ footer .colophon{flex-basis:100%;border-top:1px dotted var(--muted);padding-top:
 </div></section>
 </main>
 
-<main id="view-manifesto" hidden>
+<main id="view-manifesto">
 <div class="m-head"><div class="wrap m-head-grid">
   <div>
   <p class="motto">Il manifesto</p>
@@ -545,7 +609,7 @@ footer .colophon{flex-basis:100%;border-top:1px dotted var(--muted);padding-top:
 
 </main>
 
-<main id="view-freefall" hidden>
+<main id="view-freefall">
 <div class="m-head"><div class="wrap">
   <p class="motto">Free Fall · per aziende e organizzazioni</p>
   <h1>Ciò che accade quando il successo non arriva.</h1>
@@ -605,7 +669,7 @@ footer .colophon{flex-basis:100%;border-top:1px dotted var(--muted);padding-top:
 </div></div>
 </main>
 
-<main id="view-libro" hidden>
+<main id="view-libro">
 <div class="m-head"><div class="wrap">
   <p class="motto">Il libro · prossimamente</p>
   <h1>Ci si riconosce di più in un winner o in un loser?</h1>
